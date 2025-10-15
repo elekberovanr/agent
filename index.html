@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="az">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DFS & BFS — HTML/CSS/JS nümunə</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <h1>DFS və BFS vizual nümunəsi</h1>
+    <p>Qraf: A→(B,C), B→(D,E), C→(F). "Run DFS" və "Run BFS" düymələrindən istifadə et.</p>
+
+    <div class="content">
+      <div class="canvas">
+        <!-- SVG qrafı -->
+        <svg id="svg" viewBox="0 0 800 420" xmlns="http://www.w3.org/2000/svg">
+          <!-- Edges -->
+          <line id="e-A-B" class="edge" x1="200" y1="80" x2="120" y2="180" />
+          <line id="e-A-C" class="edge" x1="200" y1="80" x2="320" y2="180" />
+          <line id="e-B-D" class="edge" x1="120" y1="180" x2="60"  y2="300" />
+          <line id="e-B-E" class="edge" x1="120" y1="180" x2="180" y2="300" />
+          <line id="e-C-F" class="edge" x1="320" y1="180" x2="380" y2="300" />
+
+          <!-- Nodes -->
+          <g id="node-A" transform="translate(200,80)">
+            <circle class="node" r="28"></circle>
+            <text class="label" text-anchor="middle" dy="6">A</text>
+          </g>
+          <g id="node-B" transform="translate(120,180)">
+            <circle class="node" r="24"></circle>
+            <text class="label" text-anchor="middle" dy="6">B</text>
+          </g>
+          <g id="node-C" transform="translate(320,180)">
+            <circle class="node" r="24"></circle>
+            <text class="label" text-anchor="middle" dy="6">C</text>
+          </g>
+          <g id="node-D" transform="translate(60,300)">
+            <circle class="node" r="20"></circle>
+            <text class="label" text-anchor="middle" dy="6">D</text>
+          </g>
+          <g id="node-E" transform="translate(180,300)">
+            <circle class="node" r="20"></circle>
+            <text class="label" text-anchor="middle" dy="6">E</text>
+          </g>
+          <g id="node-F" transform="translate(380,300)">
+            <circle class="node" r="20"></circle>
+            <text class="label" text-anchor="middle" dy="6">F</text>
+          </g>
+        </svg>
+        <div class="legend"><div class="dot"></div><small>visited</small></div>
+      </div>
+
+      <div class="controls">
+        <button id="run-dfs" class="btn-primary">Run DFS (Dərinliyinə ilk)</button>
+        <button id="run-bfs" class="btn-primary">Run BFS (Genişliyinə ilk)</button>
+        <button id="reset">Reset</button>
+
+        <div class="info">
+          <strong>Traversal order:</strong>
+          <div id="order" class="traversal">—</div>
+          <small>Qraf: A → (B, C), B → (D, E), C → (F)</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
